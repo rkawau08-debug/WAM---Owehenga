@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="mi" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wharekura ā-Motu Tau 9-10</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #022c22; /* Emerald 950 base */
+            background-image: radial-gradient(circle at 50% 50%, #064e3b 0%, #022c22 100%);
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #022c22;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #059669;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-full flex flex-col text-slate-100 selection:bg-amber-500 selection:text-emerald-950">
+
+    <!-- Custom Sparkle Canvas for Confetti -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+    <!-- Header Section -->
+    <header class="w-full bg-slate-900/95 border-b-4 border-amber-500 shadow-2xl relative z-10">
+        <!-- SVG Kowhaiwhai Repeated Decorative Border -->
+        <div class="w-full h-10 bg-rose-900 overflow-hidden relative flex">
+            <svg class="w-full h-full" viewBox="0 0 1200 40" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <g stroke="#f59e0b" stroke-width="3">
+                    <!-- Repeated Koru wave pattern -->
+                    <path d="M -50 40 Q 0 -10 50 40 T 150 40 T 250 40 T 350 40 T 450 40 T 550 40 T 650 40 T 750 40 T 850 40 T 950 40 T 1050 40 T 1150 40 T 1250 40" fill="none"/>
+                    <path d="M -50 0 Q 0 50 50 0 T 150 0 T 250 0 T 350 0 T 450 0 T 550 0 T 650 0 T 750 0 T 850 0 T 950 0 T 1050 0 T 1150 0 T 1250 0" fill="none"/>
+                    <!-- Koru spiral bulb fills -->
+                    <circle cx="50" cy="20" r="4" fill="#f59e0b" />
+                    <circle cx="150" cy="20" r="4" fill="#f59e0b" />
+                    <circle cx="250" cy="20" r="4" fill="#f59e0b" />
+                    <circle cx="350" cy="20" r="4" fill="#f59e0b" />
+                    <circle cx="450" cy="20" r="4" fill="#f59e0b" />
+                    <circle cx="550" cy="20" r="4" fill="#f59e0b" />
+                    <circle cx="650" cy="20" r="4" fill="#f59e0b" />
+                    <circle cx="750" cy="20" r="4" fill="#f59e0b" />
+                    <circle cx="850" cy="20" r="4" fill="#f59e0b" />
+                    <circle cx="950" cy="20" r="4" fill="#f59e0b" />
+                    <circle cx="1050" cy="20" r="4" fill="#f59e0b" />
+                    <circle cx="1150" cy="20" r="4" fill="#f59e0b" />
+                </g>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Game Logo & Title -->
+                <div>
+                    <h1 id="header-title" class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
+                        Wharekura ā-Motu Tau 9-10
+                    </h1>
+                </div>
+            </div>
+
+                <!-- Score Counter -->
+                <div class="bg-slate-800 border border-slate-700 px-4 py-2 rounded-xl flex items-center gap-2 shadow-inner">
+                    <span id="score-label" class="text-xs uppercase tracking-wider text-slate-400">Piro / Score</span>
+                    <span id="score-val" class="text-xl font-black text-amber-400">0</span>
+                </div>
+
+                <!-- Sound Control -->
+                <button id="sound-toggle" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 p-2.5 rounded-xl transition-all shadow-md">
+                    🔊
+                </button>
+
+                <!-- Glossary Toggle -->
+                <button id="glossary-btn" class="bg-amber-500 hover:bg-amber-400 text-slate-950 border-b-4 border-amber-700 active:border-b-0 px-4 py-2 rounded-xl text-sm font-bold transition-all shadow-lg">
+                    📚 <span id="glossary-btn-text">Kupu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 flex flex-col gap-6">
+
+        <!-- Navigation / Mode Selection -->
+        <div id="navigation-tabs" class="grid grid-cols-2 md:grid-cols-5 gap-2">
+            <button onclick="switchTab('home')" id="tab-home" class="tab-btn bg-amber-500 text-slate-950 font-bold py-3 px-4 rounded-xl shadow-lg transition-all text-center">
+                🏠 Kāinga
+            </button>
+            <button onclick="switchTab(1)" id="tab-1" class="tab-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-3 px-4 rounded-xl shadow-md transition-all text-center">
+                1. He Whakataki
+            </button>
+            <button onclick="switchTab(2)" id="tab-2" class="tab-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-3 px-4 rounded-xl shadow-md transition-all text-center">
+                2. Te Whakarūnā
+            </button>
+            <button onclick="switchTab(3)" id="tab-3" class="tab-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-3 px-4 rounded-xl shadow-md transition-all text-center">
+                3. Te Tiritiri
+            </button>
+            <button onclick="switchTab(4)" id="tab-4" class="tab-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-3 px-4 rounded-xl shadow-md transition-all text-center">
+                4. Whakaranu Peita 
+            </button>
+        </div>
+
+        <!-- Tab 0: Home / Selection Hub -->
+        <section id="pane-home" class="pane flex flex-col gap-6">
+            <!-- Hero welcome banner -->
+            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-8 shadow-2xl backdrop-blur-sm">
+                <div class="flex-grow space-y-4">
+                    <span class="bg-amber-500/20 text-amber-400 border border-amber-500/30 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest">Pāngarau</span>
+                    <h2 id="home-welcome-title" class="text-3xl md:text-4xl font-black text-white">Kia ora! Nau mai ki te Ao o te Ōwehenga!</h2>
+                    <p id="home-welcome-desc" class="text-slate-300 text-base leading-relaxed max-w-2xl">
+                        Nau mai, tauti mai ki te ao o te ōwehenga. kei runga ake ētahi kōwhiringa ngohe hei tirohanga māhau. Tēnā whakamātauria e mārama pai ai koe ki ngā āhuatanga o te ōwehenga, mā te whakaoti pakitau. Karawhiua!!!
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="switchTab(1)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-6 py-3 rounded-xl transition-all shadow-lg border-b-4 border-amber-700 active:border-b-0">
+                            🚀 Tīmata!!!!!
+                        </button>
+                    </div>
+                </div>
+                <!-- Mini visual showcase -->
+                <div class="w-full md:w-80 bg-slate-950/60 p-6 rounded-2xl border border-slate-800 shadow-inner flex flex-col items-center justify-center gap-4">
+                    <span class="text-xs uppercase font-extrabold tracking-wider text-slate-400">He Whakaaturanga</span>
+                    <div class="flex gap-2">
+                        <div class="w-10 h-10 bg-rose-600 rounded-lg shadow-md flex items-center justify-center font-bold">🔴</div>
+                        <div class="w-10 h-10 bg-rose-600 rounded-lg shadow-md flex items-center justify-center font-bold">🔴</div>
+                        <div class="w-10 h-10 bg-amber-400 rounded-lg shadow-md flex items-center justify-center font-bold">🟡</div>
+                    </div>
+                    <div class="text-center">
+                        <span class="block text-2xl font-black text-amber-400">2 : 1</span>
+                        <span class="text-xs text-slate-500 font-medium">Ōwehenga Whero ki te Kōwhai</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badges Progress Showcase -->
+            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                <h3 id="badges-section-title" class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                    🏅 Ngā Tohu Rangatira
+                </h3>
+                <div id="badges-container" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <!-- Badges injected by JS -->
+                </div>
+            </div>
+
+            <!-- Grid of Interactive Levels -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Level 1 Card -->
+                <div class="bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-6 flex flex-col justify-between gap-4 transition-all shadow-lg hover:shadow-2xl">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Taumata 1 </span>
+                            <span class="bg-slate-800 px-2 py-1 rounded text-xs font-semibold text-slate-400">He Māmā</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-white level-1-title-lbl">He Whakataki i te Ōwehenga</h4>
+                    </div>
+                    <button onclick="switchTab(1)" class="w-full bg-slate-800 hover:bg-emerald-600 text-white hover:text-slate-950 font-bold py-2 px-4 rounded-xl transition-all mt-2">
+                        Tākaro
+                    </button>
+                </div>
+
+                <!-- Level 2 Card -->
+                <div class="bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-6 flex flex-col justify-between gap-4 transition-all shadow-lg hover:shadow-2xl">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Taumata 2 </span>
+                            <span class="bg-slate-800 px-2 py-1 rounded text-xs font-semibold text-slate-400">Waenga</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-white level-2-title-lbl">Te Whakarūnā Ōwehenga</h4>
+                    </div>
+                    <button onclick="switchTab(2)" class="w-full bg-slate-800 hover:bg-emerald-600 text-white hover:text-slate-950 font-bold py-2 px-4 rounded-xl transition-all mt-2">
+                        Tākaro
+                    </button>
+                </div>
+
+                <!-- Level 3 Card -->
+                <div class="bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-6 flex flex-col justify-between gap-4 transition-all shadow-lg hover:shadow-2xl">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Taumata 3 </span>
+                            <span class="bg-slate-800 px-2 py-1 rounded text-xs font-semibold text-slate-400">Nui </span>
+                        </div>
+                        <h4 class="text-xl font-bold text-white level-3-title-lbl">Te Tiritiri ā-Ōwehenga</h4>
+                    </div>
+                    <button onclick="switchTab(3)" class="w-full bg-slate-800 hover:bg-emerald-600 text-white hover:text-slate-950 font-bold py-2 px-4 rounded-xl transition-all mt-2">
+                        Tākaro
+                    </button>
+                </div>
+
+                <!-- Level 4 Card -->
+                <div class="bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-6 flex flex-col justify-between gap-4 transition-all shadow-lg hover:shadow-2xl">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Taumata 4</span>
+                            <span class="bg-amber-500 text-slate-950 px-2 py-0.5 rounded text-xs font-black uppercase">Tohunga</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-white level-4-title-lbl">Te Whare Whakaranu Peita</h4>
+                    </div>
+                    <button onclick="switchTab(4)" class="w-full bg-slate-800 hover:bg-emerald-600 text-white hover:text-slate-950 font-bold py-2 px-4 rounded-xl transition-all mt-2">
+                        Tākaro
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 1: He Whakataki i te Ōwehenga -->
+        <section id="pane-1" class="pane hidden flex flex-col gap-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Sandbox Explorer Panel -->
+                <div class="lg:col-span-1 bg-slate-900/80 border border-slate-800 p-6 rounded-2xl shadow-xl flex flex-col gap-4">
+                    <h3 id="sandbox-title" class="text-lg font-bold text-white flex items-center gap-2">
+                        🧪 Kaiwhakatika Ōwehenga
+                    </h3>
+                    <p id="sandbox-instructions" class="text-xs text-slate-400"></p>
+
+                    <!-- Interactive Control Sliders -->
+                    <div class="space-y-4 pt-2">
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-sm font-semibold text-rose-400 flex items-center gap-1">Kūmara</span>
+                                <span id="num-kumara" class="text-lg font-bold text-rose-400 bg-rose-950/40 px-2 rounded">3</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="adjustSandbox('red', -1)" class="bg-slate-800 hover:bg-slate-700 p-2 rounded-lg font-bold flex-1">-</button>
+                                <button onclick="adjustSandbox('red', 1)" class="bg-slate-800 hover:bg-slate-700 p-2 rounded-lg font-bold flex-1">+</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-sm font-semibold text-amber-400 flex items-center gap-1">Taro</span>
+                                <span id="num-taro" class="text-lg font-bold text-amber-400 bg-amber-950/40 px-2 rounded">2</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="adjustSandbox('yellow', -1)" class="bg-slate-800 hover:bg-slate-700 p-2 rounded-lg font-bold flex-1">-</button>
+                                <button onclick="adjustSandbox('yellow', 1)" class="bg-slate-800 hover:bg-slate-700 p-2 rounded-lg font-bold flex-1">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sandbox Ratio Display -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 mt-4 flex flex-col items-center justify-center">
+                        <span class="text-xs text-slate-400 uppercase font-bold tracking-widest">Ōwehenga (Kūmara : Taro)</span>
+                        <div id="sandbox-ratio" class="text-3xl font-black text-amber-400 mt-1">3 : 2</div>
+                        <div id="sandbox-ratio-simplified" class="text-xs text-emerald-400 font-semibold mt-1">Whakarūnā: 3 : 2</div>
+                    </div>
+                </div>
+
+                <!-- Visual Element Pool & Quiz Questions -->
+                <div class="lg:col-span-2 flex flex-col gap-6">
+                    <!-- Interactive Visualizer -->
+                    <div class="bg-slate-950/90 border border-slate-800 p-6 rounded-2xl shadow-xl min-h-[160px] flex flex-wrap gap-3 items-center justify-center content-center relative">
+                        <div id="sandbox-visuals-container" class="flex flex-wrap gap-2 justify-center max-w-lg">
+                            <!-- Injected programmatically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Quiz Panel -->
+                    <div class="bg-slate-900/80 border border-slate-800 p-6 rounded-2xl shadow-xl space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 id="l1-quiz-title" class="text-lg font-bold text-white">He Pātaitai</h3>
+                            <span class="bg-slate-800 px-3 py-1 rounded-lg text-xs font-bold text-slate-400">
+                                <span id="l1-q-curr">1</span> / 5
+                            </span>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div id="l1-progress-bar" class="bg-emerald-500 h-full transition-all" style="width: 20%;"></div>
+                        </div>
+
+                        <!-- Question Text -->
+                        <div id="l1-question-container" class="bg-slate-950/50 p-4 rounded-xl border border-slate-800 space-y-3">
+                            <p id="l1-question-text" class="text-base font-medium text-slate-100">Tatari...</p>
+                            <!-- Live visual elements for the question -->
+                            <div id="l1-question-visuals" class="flex flex-wrap gap-2 justify-center py-2"></div>
+                        </div>
+
+                        <!-- Options Select Grid -->
+                        <div id="l1-options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <!-- Injected dynamically -->
+                        </div>
+
+                        <!-- Check / Feedback Box -->
+                        <div id="l1-feedback" class="hidden p-4 rounded-xl font-semibold flex items-center justify-between">
+                            <span id="l1-feedback-text">Feedback details...</span>
+                            <button id="l1-next-btn" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-2 rounded-lg font-bold transition-all shadow-md">
+                                Panuku
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 2: Te Whakarūnā (Simplifying Ratios) -->
+        <section id="pane-2" class="pane hidden flex flex-col gap-6">
+            <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-2xl shadow-xl flex flex-col lg:flex-row gap-8">
+                <!-- Instruction Panel & interactive factorization -->
+                <div class="w-full lg:w-1/3 flex flex-col gap-4">
+                    <div class="bg-amber-500/10 border border-amber-500/30 p-4 rounded-xl space-y-2">
+                        <h3 id="l2-title" class="text-lg font-black text-amber-400">Kōwhiringa Tōpūtanga Whakawehe</h3>
+                        <p id="l2-explanation" class="text-xs text-slate-300 leading-relaxed">
+                           Kimihia te tauwehe nui ake, kātahi whakawehea ki ngā wāhanga e 2.
+                        </p>
+                    </div>
+
+                    <!-- Divisor Buttons Panel -->
+                    <div class="space-y-2">
+                        <span id="l2-select-factor-lbl" class="text-xs font-bold text-slate-400 uppercase tracking-widest block">Choose Divisor:</span>
+                        <div id="l2-factors-grid" class="flex flex-wrap gap-2">
+                            <!-- Buttons like Divide by 2, Divide by 3, Divide by 5 will be populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- User Answers Box -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+                        <span id="l2-enter-ratio-lbl" class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Enter Simplified Ratio:</span>
+                        <div class="flex items-center justify-center gap-2">
+                            <input id="l2-ans-left" type="number" min="1" placeholder="Part A" class="w-20 bg-slate-900 border border-slate-700 text-center py-2 rounded-lg text-white font-black text-xl focus:outline-none focus:border-amber-500">
+                            <span class="text-2xl font-black text-amber-400">:</span>
+                            <input id="l2-ans-right" type="number" min="1" placeholder="Part B" class="w-20 bg-slate-900 border border-slate-700 text-center py-2 rounded-lg text-white font-black text-xl focus:outline-none focus:border-amber-500">
+                        </div>
+
+                        <button id="l2-check-btn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-black py-2.5 rounded-lg transition-all shadow-lg">
+                            Tirohia
+                        </button>
+                    </div>
+
+                    <div id="l2-score-track" class="text-center text-xs text-slate-500 font-bold">
+                        Question <span id="l2-q-curr-num">1</span> / 5
+                    </div>
+                </div>
+
+                <!-- Large Dynamic Grouping visualizer -->
+                <div class="w-full lg:w-2/3 flex flex-col gap-4">
+                    <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 flex items-center justify-between">
+                        <div id="l2-current-prompt" class="text-sm font-semibold text-slate-200">
+                            Simplify the Ratio of Kaimoana: <span id="l2-target-ratio-lbl" class="text-amber-400 font-black text-base">12 : 18</span>
+                        </div>
+                        <div id="l2-applied-factor" class="bg-emerald-950/80 text-emerald-400 border border-emerald-800 text-xs px-3 py-1 rounded-full font-bold">
+                            Divisor: 1 (Ungrouped)
+                        </div>
+                    </div>
+
+                    <!-- Core canvas/grid space where regrouping is visually represented -->
+                    <div id="l2-visualization-space" class="bg-slate-950 border border-slate-800 rounded-2xl p-6 min-h-[300px] flex flex-col gap-4 items-center justify-center">
+                        <!-- Red group box -->
+                        <div class="w-full flex flex-col gap-2">
+                            <span id="l2-group-a-title" class="text-xs uppercase font-extrabold text-rose-400">Part A Items</span>
+                            <div id="l2-visual-group-a" class="flex flex-wrap gap-3 p-4 bg-rose-950/20 border border-rose-900/30 rounded-xl justify-center min-h-[100px]"></div>
+                        </div>
+
+                        <!-- Blue group box -->
+                        <div class="w-full flex flex-col gap-2">
+                            <span id="l2-group-b-title" class="text-xs uppercase font-extrabold text-amber-400">Part B Items</span>
+                            <div id="l2-visual-group-b" class="flex flex-wrap gap-3 p-4 bg-amber-950/20 border border-amber-900/30 rounded-xl justify-center min-h-[100px]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Level 2 Feedback Alert -->
+                    <div id="l2-feedback-box" class="hidden p-4 rounded-xl font-bold flex items-center justify-between">
+                        <span id="l2-feedback-text-val">???</span>
+                        <button id="l2-next-question-btn" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-5 py-2 rounded-lg font-black shadow-md">
+                            Panuku
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 3: Te Tiritiri ā-Ōwehenga (Sharing in Ratios) -->
+        <section id="pane-3" class="pane hidden flex flex-col gap-6">
+            <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-2xl shadow-xl flex flex-col lg:flex-row gap-8">
+                <!-- Left Narrative and Question Form -->
+                <div class="w-full lg:w-1/2 flex flex-col gap-4">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                        <h3 id="l3-header-lbl" class="text-xl font-extrabold text-white">Tiritiri mā te Ture o te Ōwehenga</h3>
+                        <span class="bg-emerald-950 text-emerald-400 border border-emerald-800 px-3 py-1 rounded-full text-xs font-bold">
+                           Pātai <span id="l3-q-curr">1</span> / 3
+                        </span>
+                    </div>
+
+                    <!-- Story Panel -->
+                    <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-2xl space-y-3">
+                        <div class="text-2xl">🐟 Te Hī Tāmure</div>
+                        <p id="l3-story-text" class="text-slate-300 font-medium leading-relaxed">
+                        ..........
+                        </p>
+                    </div>
+
+                    <!-- Interactive Guide Solver Form -->
+                    <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-4">
+                        <h4 id="l3-guided-title" class="text-sm font-black text-amber-400 uppercase tracking-wider">Kaiwhakamahere: Follow the Steps to Solve</h4>
+
+                        <!-- Step 1: Total Parts -->
+                        <div class="space-y-1">
+                            <label id="l3-step1-lbl" class="text-xs text-slate-400 block">Step 1: What is the total number of parts inside the ratio?</label>
+                            <div class="flex gap-2">
+                                <input id="l3-input-parts" type="number" placeholder="Add ratio parts together..." class="flex-1 bg-slate-900 border border-slate-700 px-4 py-2 rounded-lg text-white font-bold focus:outline-none focus:border-amber-500">
+                                <button onclick="checkL3Step(1)" class="bg-slate-800 hover:bg-slate-700 text-amber-400 px-4 py-2 rounded-lg font-bold border border-slate-600">Verify</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: One Part Value -->
+                        <div class="space-y-1">
+                            <label id="l3-step2-lbl" class="text-xs text-slate-400 block">Step 2: Find the value representing exactly one single part.</label>
+                            <div class="flex gap-2">
+                                <input id="l3-input-value-part" type="number" placeholder="Divide total amount by total parts..." class="flex-1 bg-slate-900 border border-slate-700 px-4 py-2 rounded-lg text-white font-bold focus:outline-none focus:border-amber-500" disabled>
+                                <button onclick="checkL3Step(2)" id="l3-verify-2" class="bg-slate-800 text-slate-500 px-4 py-2 rounded-lg font-bold border border-slate-600 cursor-not-allowed" disabled>Verify</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Individual Shares -->
+                        <div class="space-y-2">
+                            <label id="l3-step3-lbl" class="text-xs text-slate-400 block">Step 3: Multiply the single unit value to calculate shares.</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <span id="l3-person-a-lbl" class="text-xs text-slate-400 block mb-1">Person A Share:</span>
+                                    <input id="l3-input-share-a" type="number" placeholder="Amount..." class="w-full bg-slate-900 border border-slate-700 px-3 py-2 rounded-lg text-white font-bold focus:outline-none focus:border-amber-500" disabled>
+                                </div>
+                                <div>
+                                    <span id="l3-person-b-lbl" class="text-xs text-slate-400 block mb-1">Person B Share:</span>
+                                    <input id="l3-input-share-b" type="number" placeholder="Amount..." class="w-full bg-slate-900 border border-slate-700 px-3 py-2 rounded-lg text-white font-bold focus:outline-none focus:border-amber-500" disabled>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="checkL3Final()" id="l3-final-submit-btn" class="w-full bg-amber-500 text-slate-950 font-black py-3 rounded-xl transition-all shadow-lg border-b-4 border-amber-700 active:border-b-0 cursor-not-allowed" disabled>
+                            Tirohia te Otinga
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Visual Tape Diagram & Progress feedback -->
+                <div class="w-full lg:w-1/2 flex flex-col justify-between gap-6">
+                    <div class="bg-slate-950 border border-slate-800 p-6 rounded-2xl flex-grow flex flex-col justify-center gap-6">
+                        <span id="l3-visual-summary-lbl" class="text-xs uppercase font-extrabold text-slate-400 tracking-widest text-center block mb-2">Visual Tape Diagram Model (Akomanga)</span>
+
+                        <!-- Total quantity label -->
+                        <div class="text-center">
+                            <div id="l3-tape-total-bubble" class="inline-block bg-slate-900 border-2 border-amber-500 px-6 py-2 rounded-2xl text-xl font-black text-amber-400 shadow-inner">
+                                Total: $240
+                            </div>
+                        </div>
+
+                        <!-- Tape Row container -->
+                        <div id="l3-tape-container" class="flex flex-col gap-3 max-w-md mx-auto w-full pt-4">
+                            <!-- Rows for Person A and Person B showing segmented bar blocks representing parts -->
+                        </div>
+
+                        <div class="text-xs text-slate-500 text-center italic mt-2">
+                            He hoahoa tēnei e whakaatu ana i te āhua o te ōwehenga
+                        </div>
+                    </div>
+
+                    <!-- Level 3 Action Alerts -->
+                    <div id="l3-feedback-alert" class="hidden p-4 rounded-xl font-bold flex items-center justify-between">
+                        <span id="l3-feedback-text">Awesome, you completed this question!</span>
+                        <button id="l3-next-q-btn" onclick="nextL3Question()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-5 py-2.5 rounded-xl font-black shadow-lg">
+                            Panuku
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 4: Te Whare Whakaranu Peita (The Paint Mixing Lab) -->
+        <section id="pane-4" class="pane hidden flex flex-col gap-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Task / Recipe Cards (Left Panel) -->
+                <div class="lg:col-span-4 bg-slate-900/90 border border-slate-800 p-6 rounded-2xl shadow-xl flex flex-col justify-between gap-6">
+                    <div class="space-y-4">
+                        <span class="bg-amber-500 text-slate-950 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest">Wero / Mission challenge</span>
+                        <h3 id="l4-mission-title" class="text-xl font-extrabold text-white">Painting the Rafters (Tāhuhu)</h3>
+                        
+                        <!-- Recipe card detailed -->
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+                            <span id="recipe-card-lbl" class="text-xs text-slate-400 block uppercase tracking-wider">Required Recipe Formula:</span>
+                            <div class="flex items-center gap-4 justify-between border-b border-slate-800 pb-2">
+                                <span id="l4-target-mixture" class="text-lg font-bold text-amber-400">Sunset Orange</span>
+                                <span id="l4-target-ratio" class="text-base font-black bg-slate-900 px-2 py-0.5 rounded border border-slate-800">3 : 2</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <div class="text-rose-400">🔴 Kōkowai</div>
+                                <div id="req-red-ratio-lbl" class="text-right font-bold text-rose-400">3 Parts</div>
+                                <div class="text-amber-400">🟡 Kōwhai</div>
+                                <div id="req-yellow-ratio-lbl" class="text-right font-bold text-amber-400">2 Parts</div>
+                            </div>
+                        </div>
+
+                        <!-- Target Volumes Card -->
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+                            <span id="target-volume-lbl" class="text-xs text-slate-400 block uppercase tracking-wider">Required Total Solution Volume:</span>
+                            <div id="l4-target-volume" class="text-2xl font-black text-white text-center">
+                                200 ml
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="space-y-3">
+                        <button onclick="mixAndValidatePeita()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-black py-3 rounded-xl shadow-lg border-b-4 border-emerald-800 active:border-b-0 transition-all text-center block">
+                            🎨 Whakaranu & Peita
+                        </button>
+                        <button onclick="clearPeitaMixer()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-400 font-bold py-2 rounded-lg transition-all text-sm">
+                            🗑️ Ringihia (Reset)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pump / Beaker interactive mixing panel (Center Panel) -->
+                <div class="lg:col-span-4 bg-slate-900/80 border border-slate-800 p-6 rounded-2xl shadow-xl flex flex-col gap-6 items-center">
+                    <h3 id="mixer-lab-title" class="text-lg font-bold text-white mb-2">Beaker Chemical Lab</h3>
+
+                    <!-- Fluid tubes / controls -->
+                    <div class="w-full flex justify-around gap-2">
+                        <!-- Tube 1 (Red Paint) -->
+                        <div class="flex flex-col items-center gap-2">
+                            <span class="text-xs font-bold text-rose-400">Kōkowai</span>
+                            <!-- Visual Tube container -->
+                            <div class="w-12 h-44 bg-slate-950 border-2 border-slate-700 rounded-b-xl relative overflow-hidden flex flex-col justify-end">
+                                <div id="fill-tube-red" class="bg-rose-600 w-full transition-all duration-300" style="height: 0%;"></div>
+                                <div class="absolute inset-0 flex items-center justify-center font-bold text-xs text-white" id="fill-tube-red-val">0</div>
+                            </div>
+                            <div class="flex flex-col gap-1 w-full">
+                                <button onclick="pumpIngredient('red', 10)" class="bg-rose-950/80 hover:bg-rose-900 text-rose-400 font-bold px-2 py-1 rounded text-xs border border-rose-800">+10ml</button>
+                                <button onclick="pumpIngredient('red', -10)" class="bg-slate-800 hover:bg-slate-700 text-slate-400 px-2 py-0.5 rounded text-xs">-10ml</button>
+                            </div>
+                        </div>
+
+                        <!-- Tube 2 (Yellow Paint) -->
+                        <div class="flex flex-col items-center gap-2">
+                            <span class="text-xs font-bold text-amber-400">Kōwhai</span>
+                            <!-- Visual Tube container -->
+                            <div class="w-12 h-44 bg-slate-950 border-2 border-slate-700 rounded-b-xl relative overflow-hidden flex flex-col justify-end">
+                                <div id="fill-tube-yellow" class="bg-amber-400 w-full transition-all duration-300" style="height: 0%;"></div>
+                                <div class="absolute inset-0 flex items-center justify-center font-bold text-xs text-slate-950" id="fill-tube-yellow-val">0</div>
+                            </div>
+                            <div class="flex flex-col gap-1 w-full">
+                                <button onclick="pumpIngredient('yellow', 10)" class="bg-amber-950/80 hover:bg-amber-900 text-amber-400 font-bold px-2 py-1 rounded text-xs border border-amber-800">+10ml</button>
+                                <button onclick="pumpIngredient('yellow', -10)" class="bg-slate-800 hover:bg-slate-700 text-slate-400 px-2 py-0.5 rounded text-xs">-10ml</button>
+                            </div>
+                        </div>
+
+                        <!-- Tube 3 (Water) -->
+                        <div class="flex flex-col items-center gap-2">
+                            <span class="text-xs font-bold text-blue-400">Wai</span>
+                            <!-- Visual Tube container -->
+                            <div class="w-12 h-44 bg-slate-950 border-2 border-slate-700 rounded-b-xl relative overflow-hidden flex flex-col justify-end">
+                                <div id="fill-tube-water" class="bg-blue-500 w-full transition-all duration-300" style="height: 0%;"></div>
+                                <div class="absolute inset-0 flex items-center justify-center font-bold text-xs text-white" id="fill-tube-water-val">0</div>
+                            </div>
+                            <div class="flex flex-col gap-1 w-full">
+                                <button onclick="pumpIngredient('water', 10)" class="bg-blue-950/80 hover:bg-blue-900 text-blue-400 font-bold px-2 py-1 rounded text-xs border border-blue-800">+10ml</button>
+                                <button onclick="pumpIngredient('water', -10)" class="bg-slate-800 hover:bg-slate-700 text-slate-400 px-2 py-0.5 rounded text-xs">-10ml</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Beaker Summary Panel -->
+                    <div class="w-full bg-slate-950 p-4 rounded-xl border border-slate-850 mt-2 space-y-1">
+                        <div class="flex justify-between text-xs text-slate-400">
+                            <span>Current Ratio:</span>
+                            <span id="l4-current-ratio-display" class="font-bold text-amber-400">0 : 0 : 0</span>
+                        </div>
+                        <div class="flex justify-between text-xs text-slate-400">
+                            <span>Total Volume:</span>
+                            <span id="l4-current-total-volume" class="font-bold text-white">0 ml</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kowhaiwhai Rafter Panel paint area (Right Panel) -->
+                <div class="lg:col-span-4 bg-slate-900/90 border border-slate-800 p-6 rounded-2xl shadow-xl flex flex-col items-center justify-between min-h-[350px]">
+                    <div class="text-center w-full">
+                        <span id="painting-rafter-lbl" class="text-xs uppercase font-extrabold text-slate-400 tracking-wider">Māori Kowhaiwhai Rafter Panel</span>
+                        <div class="text-xs text-slate-500 italic mt-0.5">Watch it dynamic paint color as you succeed!</div>
+                    </div>
+
+                    <!-- Big SVG Kowhaiwhai that fills with colors based on your mixture -->
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl w-full flex items-center justify-center flex-grow my-4">
+                        <svg class="w-full max-w-[200px]" height="280" viewBox="0 0 100 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Background pane -->
+                            <rect width="100" height="280" rx="10" fill="#1e293b"/>
+                            <!-- Repeating Koru scroll pathways -->
+                            <path id="kowhaiwhai-scroll-path-1" d="M 50 10 Q 90 40 50 70 T 50 130 T 50 190 T 50 250" stroke="#475569" stroke-width="8" stroke-linecap="round" fill="none"/>
+                            <path id="kowhaiwhai-scroll-path-2" d="M 50 30 Q 10 60 50 90 T 50 150 T 50 210 T 50 270" stroke="#475569" stroke-width="8" stroke-linecap="round" fill="none"/>
+                            <!-- Core decorative spiral bulbs -->
+                            <circle id="kowhaiwhai-bulb-1" cx="30" cy="50" r="14" fill="#334155" />
+                            <circle id="kowhaiwhai-bulb-2" cx="70" cy="110" r="14" fill="#334155" />
+                            <circle id="kowhaiwhai-bulb-3" cx="30" cy="170" r="14" fill="#334155" />
+                            <circle id="kowhaiwhai-bulb-4" cx="70" cy="230" r="14" fill="#334155" />
+                        </svg>
+                    </div>
+
+                    <!-- Interactive result details -->
+                    <div id="l4-mixture-color-preview" class="w-full py-2.5 rounded-xl text-center text-xs font-black uppercase text-slate-500 bg-slate-950 border border-slate-800">
+                        EMPTY BEAKER
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level 4 Question Controls & Next Levels -->
+            <div id="l4-feedback-alert" class="hidden bg-emerald-950 border border-emerald-800 text-emerald-400 p-6 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4">
+                <div>
+                    <h4 class="text-lg font-bold">Ka Mau te Wehi!</h4>
+                    <p class="text-sm text-slate-300"></p>
+                </div>
+                <button onclick="nextL4Question()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-6 py-3 rounded-xl font-black shadow-lg">
+                    Panuku
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-slate-950 py-6 border-t border-slate-900 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-2 text-slate-500 text-xs">
+            <p>&copy; Wharekura ā-Motu Tau 9-10 Pāngarau Ōwehenga</p>
+        </div>
+    </footer>
+
+    <!-- Glossary / Vocabulary Popup Drawer (Hidden initially) -->
+    <div id="glossary-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-amber-500 max-w-lg w-full rounded-2xl p-6 shadow-2xl flex flex-col gap-4 relative animate-scaleUp">
+            <button onclick="toggleGlossary()" class="absolute top-4 right-4 bg-slate-800 text-slate-400 hover:text-white rounded-lg p-1 text-sm font-bold w-8 h-8">
+                ✕
+            </button>
+            <h3 class="text-xl font-extrabold text-white border-b border-slate-850 pb-2 flex items-center gap-2">
+                📚 Puka Kupu
+            </h3>
+            <div class="max-h-[320px] overflow-y-auto space-y-4 pr-2">
+                <!-- Word list -->
+                <div class="grid grid-cols-2 gap-2 border-b border-slate-800/60 pb-2">
+                    <span class="font-extrabold text-amber-400">Ōwehenga</span>
+                    <span class="text-slate-300">Ratio</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 border-b border-slate-800/60 pb-2">
+                    <span class="font-extrabold text-amber-400">Whakarūnā</span>
+                    <span class="text-slate-300">Simplify / Reduce</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 border-b border-slate-800/60 pb-2">
+                    <span class="font-extrabold text-amber-400">Tiritiri</span>
+                    <span class="text-slate-300">Share / Partition</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 border-b border-slate-800/60 pb-2">
+                    <span class="font-extrabold text-amber-400">Pāngarau</span>
+                    <span class="text-slate-300">Mathematics</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 border-b border-slate-800/60 pb-2">
+                    <span class="font-extrabold text-amber-400">Tōpūtanga Whakawehe</span>
+                    <span class="text-slate-300">Common Factor / Divisor</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 border-b border-slate-800/60 pb-2">
+                    <span class="font-extrabold text-amber-400">Kōkowai</span>
+                    <span class="text-slate-300">Red ochre pigment</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 border-b border-slate-800/60 pb-2">
+                    <span class="font-extrabold text-amber-400">Tāhuhu</span>
+                    <span class="text-slate-300">Wharenui ridgepole (rafters)</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 border-b border-slate-800/60 pb-2">
+                    <span class="font-extrabold text-amber-400">Hautau</span>
+                    <span class="text-slate-300">Fractions</span>
+                </div>
+            </div>
+            <button onclick="toggleGlossary()" class="w-full bg-slate-800 hover:bg-slate-750 text-white font-bold py-2 rounded-xl mt-2">
+                Kātia
+            </button>
+        </div>
+    </div>
+
+    <!-- Script Block containing Game Engine and Translation Packs -->
+    <script>
+        
+        // Configuration Translation Pack dictionary
+        const i18n = {
+            mi: {
+                title: "Wharekura ā-Motu Tau 9-10",
+                subtitle: "",
+                home: "Kāinga",
+                learn: "Ako",
+                play: "Tākaro",
+                level: "Taumata",
+                score: "Piro",
+                next: "Panuku",
+                back: "Hoki",
+                check: "Tirohia",
+                reset: "Tautuhi Ano",
+                perfect: "Te rāwe hoki!",
+                incorrect: "E hē, me whakamātau anō!",
+                simplified: "kua whakarūnāhia",
+                ratio: "Ōwehenga",
+                parts: "Tūtohu",
+                total: "Katoa",
+                congrats: "Ka mau te wehi! Kua oti i a koe!",
+                factor: "Tōpūtanga Whakawehe",
+                divide_by: "Whakawehe ki te",
+                choose_factor: "Kōwhiria he tau hei whakawehe:",
+                kiri_tama: "Mā Kiri, Mā Tama",
+                red_paint: "Kōkowai (Peita Whero)",
+                yellow_paint: "Peita Kōwhai",
+                water: "Wai",
+                mix: "Whakaranuhia!",
+                pour_out: "Ringihia",
+                target: "Otinga Torotoro",
+                current_mix: "Whakaranunga Peita Motuhake",
+                success_msg: "Ka wani kē! Kua peitahia te Kōwhaiwhai!",
+                badges_title: "Ngā Tohu Kua Whiwhi",
+                earned_badges: "Ngā Tohu",
+                how_to_play: "Me pēhea te tākaro?",
+                l1_title: "He Whakataki i te Ōwehenga",
+                l1_desc: "Ako me pēhea te titiro me te tuhi i te ōwehenga o ngā Kūmara me ngā Tāro.",
+                l2_title: "Te Whakarūnā Ōwehenga",
+                l2_desc: "Whakarūnāhia ngā owehenga ki te āhua māmā rawa mā te whakawehe ki te tōpūtanga nui rawa.",
+                l3_title: "Te Tiritiri ā-Ōwehenga",
+                l3_desc: "Tiritirihia tētahi rahinga kaimoana, taonga rānei ki te ōwehenga tika.",
+                l4_title: "Te Whare Whakaranu Peita",
+                l4_desc: "Whakaranuhia ngā tae kōkowai (peita) ki ngā owehenga tika hei peita i te kōwhaiwhai!"
+            },
+            en: {
+                title: "National Maori Secondary School Year 9-10",
+                subtitle: "",
+                home: "Home",
+                learn: "Learn",
+                play: "Play",
+                level: "Level",
+                score: "Score",
+                next: "Next",
+                back: "Back",
+                check: "Check",
+                reset: "Reset",
+                perfect: "Excellent!",
+                incorrect: "Incorrect, try again!",
+                simplified: "simplified",
+                ratio: "Ratio",
+                parts: "Parts",
+                total: "Total",
+                congrats: "Awesome! You have finished!",
+                factor: "Common Factor",
+                divide_by: "Divide by",
+                choose_factor: "Choose factor to divide by:",
+                kiri_tama: "For Kiri and Tama",
+                red_paint: "Kōkowai (Red Paint)",
+                yellow_paint: "Yellow Paint",
+                water: "Water",
+                mix: "Mix Paint!",
+                pour_out: "Pour out",
+                target: "Target Mixture",
+                current_mix: "Current Custom Paint Mix",
+                success_msg: "Magnificent! The Kowhaiwhai is painted!",
+                badges_title: "Badges Earned",
+                earned_badges: "Badges",
+                how_to_play: "How to play?",
+                l1_title: "Introduction to Ratios",
+                l1_desc: "Learn how to look at and write ratios using Kūmara and Taro.",
+                l2_title: "Simplifying Ratios",
+                l2_desc: "Simplify ratios to their simplest form by dividing by the greatest common factor.",
+                l3_title: "Sharing in Ratios",
+                l3_desc: "Share a quantity of seafood or resources using ratios.",
+                l4_title: "Paint Mixing Lab",
+                l4_desc: "Mix red ochre pigment (paint) in the correct ratios to decorate the kōwhaiwhai rafters!"
+            }
+        };
+
+        // Application state
+        let currentLang = 'mi'; // Defaults to te Reo Maori
+        let soundEnabled = true;
+        let totalScore = 0;
+        let unlockedLevels = [1];
+        let badgesEarned = [];
+
+        // Level Question states
+        let l1CurrentIndex = 0;
+        let l1AnswersSelected = null;
+        let sandboxRedCount = 3;
+        let sandboxYellowCount = 2;
+
+        let l2CurrentQuestionIndex = 0;
+        let l2ChosenFactor = 1;
+
+        let l3CurrentIndex = 0;
+        let l3CurrentStep = 1; // Tracks current guided step (1, 2, or 3)
+
+        let l4CurrentIndex = 0;
+        let l4RedMix = 0;
+        let l4YellowMix = 0;
+        let l4WaterMix = 0;
+
+        // Synthesizer Web Audio setup
+        let audioCtx = null;
+        function playSynthesizedSound(type) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    const now = audioCtx.currentTime;
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                } else if (type === 'incorrect') {
+                    const now = audioCtx.currentTime;
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(110, now + 0.35);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'click') {
+                    const now = audioCtx.currentTime;
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(1000, now);
+                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } else if (type === 'win') {
+                    const now = audioCtx.currentTime;
+                    const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, index) => {
+                        const oscNode = audioCtx.createOscillator();
+                        const gainNode = audioCtx.createGain();
+                        oscNode.connect(gainNode);
+                        gainNode.connect(audioCtx.destination);
+                        oscNode.type = 'sine';
+                        oscNode.frequency.setValueAtTime(freq, now + index * 0.07);
+                        gainNode.gain.setValueAtTime(0.07, now + index * 0.07);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, now + index * 0.07 + 0.3);
+                        oscNode.start(now + index * 0.07);
+                        oscNode.stop(now + index * 0.07 + 0.3);
+                    });
+                }
+            } catch (e) {
+                console.warn('Audio Context is disabled or blocked:', e);
+            }
+        }
+
+        // Level 1: Questions Definition
+        const l1Questions = [
+            {
+                mi: "E whā ngā Kūmara (🔴) e ono ngā Tāro (🟡) kei roto i te kete. He aha te ōwehenga o te Kūmara ki te Tāro?",
+                en: "There are 4 Kūmara (🔴) and 6 Taro (🟡) in the basket. What is the ratio of Kūmara to Taro?",
+                red: 4,
+                yellow: 6,
+                options: ["4 : 6", "6 : 4", "2 : 3", "3 : 2"],
+                correct: "4 : 6", // Looking for original part-to-part ratio first
+                simplified: "2 : 3"
+            },
+            {
+                mi: "He aha te ōwehenga o te Kina (🟡) ki te Pāua (🔴) mēnā kei a koe e 3 ngā Kina, e 9 ngā Pāua?",
+                en: "What is the ratio of Kina (🟡) to Pāua (🔴) if you have 3 Kina and 9 Pāua?",
+                red: 9,
+                yellow: 3,
+                options: ["3 : 9", "9 : 3", "1 : 3", "3 : 1"],
+                correct: "3 : 9",
+                simplified: "1 : 3"
+            },
+            {
+                mi: "I rpti i te rropu kapa haka, 10 ngā Tama (🔴) 15 ngā Kōtiro (🟡). He aha te ōwehenga o ngā Tama ki ngā Kōtiro?",
+                en: "In the kapa haka group, there are 10 Boys (🔴) and 15 Girls (🟡). What is the ratio of Boys to Girls?",
+                red: 10,
+                yellow: 15,
+                options: ["10 : 15", "15 : 10", "2 : 3", "3 : 2"],
+                correct: "10 : 15",
+                simplified: "2 : 3"
+            },
+            {
+                mi: "He kete rōpere: e 8 ngā rōpere whero (🔴) e 2 ngā rōpere kōwhai (🟡). He aha te ōwehenga o ngā mea kōwhai ki ngā mea whero?",
+                en: "A strawberry basket has 8 red ones (🔴) and 2 yellow cultivars (🟡). What is the ratio of yellow ones to red strawberries?",
+                red: 8,
+                yellow: 2,
+                options: ["2 : 8", "8 : 2", "1 : 4", "4 : 1"],
+                correct: "2 : 8",
+                simplified: "1 : 4"
+            },
+            {
+                mi: "Kei te tiritiri kete tāmure a Tama: e 12 ngā mea nunui (🔴) e 4 ngā mea ririki (🟡). He aha te ōwehenga o ngā tāmure nunui ki ngā tāmure ririki?",
+                en: "Tama is sorting snappers: 12 large snappers (🔴) and 4 small ones (🟡). What is the ratio of large snappers to small snappers?",
+                red: 12,
+                yellow: 4,
+                options: ["12 : 4", "4 : 12", "3 : 1", "1 : 3"],
+                correct: "12 : 4",
+                simplified: "3 : 1"
+            }
+        ];
+
+        // Level 2: Questions Definition
+        const l2Questions = [
+            {
+                mi_prompt: "Whakarūnāhia tēnei ōwehenga o ngā rawa: 10 ki te 15",
+                en_prompt: "Simplify this ratio of resources: 10 to 15",
+                itemsA: 10,
+                itemsB: 15,
+                correctLeft: 2,
+                correctRight: 3,
+                commonFactors: [1, 5],
+                gcf: 5
+            },
+            {
+                mi_prompt: "Whakarūnāhia tēnei ōwehenga o ngā kōhatu: 12 ki te 18",
+                en_prompt: "Simplify this ratio of stones: 12 to 18",
+                itemsA: 12,
+                itemsB: 18,
+                correctLeft: 2,
+                correctRight: 3,
+                commonFactors: [1, 2, 3, 6],
+                gcf: 6
+            },
+            {
+                mi_prompt: "Whakarūnāhia tēnei ōwehenga o ngā tāmure: 20 ki te 8",
+                en_prompt: "Simplify this ratio of snappers: 20 to 8",
+                itemsA: 20,
+                itemsB: 8,
+                correctLeft: 5,
+                correctRight: 2,
+                commonFactors: [1, 2, 4],
+                gcf: 4
+            },
+            {
+                mi_prompt: "Whakarūnāhia tēnei ōwehenga o ngā kūmara: 9 ki te 27",
+                en_prompt: "Simplify this ratio of sweet potatoes: 9 to 27",
+                itemsA: 9,
+                itemsB: 27,
+                correctLeft: 1,
+                correctRight: 3,
+                commonFactors: [1, 3, 9],
+                gcf: 9
+            },
+            {
+                mi_prompt: "Whakarūnāhia tēnei ōwehenga o ngā peita: 14 ki te 21",
+                en_prompt: "Simplify this ratio of paints: 14 to 21",
+                itemsA: 14,
+                itemsB: 21,
+                correctLeft: 2,
+                correctRight: 3,
+                commonFactors: [1, 7],
+                gcf: 7
+            }
+        ];
+
+        // Level 3: Sharing Questions Definition
+        const l3Questions = [
+            {
+                story_mi: "Kei te tiritiri a Rewi rāua ko Aria i tētahi kohinga tāmure e 20 i te ōwehenga 2:3. E hia ngā tāmure mā Rewi (Person A), e hia mā Aria (Person B)?",
+                story_en: "Rewi and Aria are sharing a catch of 20 snapper in the ratio 2:3. How many snapper does Rewi (Person A) get, and how many does Aria (Person B) get?",
+                total: 20,
+                ratioA: 2,
+                ratioB: 3,
+                correctParts: 5,
+                correctSingleValue: 4,
+                correctShareA: 8,
+                correctShareB: 12,
+                personA_name: "Rewi",
+                personB_name: "Aria"
+            },
+            {
+                story_mi: "He māra para kai tā te kura e 150 mita tapawhā te nui. Kua tiritirihia te mara mō ngā huawhenua me ngā puāwai i te ōwehenga 4:1. E hia ngā mita tapawhā mā ngā huawhenua?",
+                story_en: "A school garden covers 150 square meters. The garden space is shared between vegetables (Person A) and flowers (Person B) in the ratio 4:1. How many square meters go to vegetables, and how many to flowers?",
+                total: 150,
+                ratioA: 4,
+                ratioB: 1,
+                correctParts: 5,
+                correctSingleValue: 30,
+                correctShareA: 120,
+                correctShareB: 30,
+                personA_name: "Huawhenua",
+                personB_name: "Puāwai"
+            },
+            {
+                story_mi: "E 24 ngā taiaha mō te Kura whānui. Ka tiritirihia ngā taonga i waenga i te Wharekura me te Kura Teina mā te ōwehenga 5:3. E hia ngā rākau mā te Wharekura?",
+                story_en: "Our school has 24 taiaha. They are distributed between the Tuakana (Senior - Person A) and Teina (Junior - Person B) in the ratio 5:3. How many mallets do the Seniors and Juniors receive?",
+                total: 24,
+                ratioA: 5,
+                ratioB: 3,
+                correctParts: 8,
+                correctSingleValue: 3,
+                correctShareA: 15,
+                correctShareB: 9,
+                personA_name: "Tuakana",
+                personB_name: "Teina"
+            }
+        ];
+
+        // Level 4: Paint Mixing Recipes Definition
+        const l4Questions = [
+            {
+                mi_name: "Sunset Orange (Horopito)",
+                en_name: "Sunset Orange (Horopito)",
+                redRatio: 3,
+                yellowRatio: 2,
+                waterRatio: 0,
+                totalVolume: 200,
+                correctRed: 120,
+                correctYellow: 80,
+                correctWater: 0,
+                hexColor: "#ca8a04" // Ochre orange
+            },
+            {
+                mi_name: "Rich Ochre Gold (Kōwhaiwhai)",
+                en_name: "Rich Ochre Gold (Kōwhaiwhai)",
+                redRatio: 0,
+                yellowRatio: 2,
+                waterRatio: 3,
+                totalVolume: 250,
+                correctRed: 0,
+                correctYellow: 100,
+                correctWater: 150,
+                hexColor: "#f59e0b" // Rich gold
+            },
+            {
+                mi_name: "Sacred Ochre Rose (Kōkowai Moana)",
+                en_name: "Sacred Ochre Rose (Kōkowai Moana)",
+                redRatio: 3,
+                yellowRatio: 1,
+                waterRatio: 4,
+                totalVolume: 400,
+                correctRed: 150,
+                correctYellow: 50,
+                correctWater: 200,
+                hexColor: "#be123c" // Rose terracotta clay
+            }
+        ];
+
+        // Badges definition
+        const badgesConfig = [
+            { id: 'l1', name_mi: 'He Kākāriki', name_en: 'Sprout Explorer', desc_mi: 'Kua whakaoti te Taumata 1 o te Kēmu Ōwehenga.', desc_en: 'Successfully completed Level 1 Intro to Ratios.', emoji: '🌱' },
+            { id: 'l2', name_mi: 'Māui-tikitiki', name_en: 'Great Simplifier', desc_mi: 'Kua whakaoti te Taumata 2 o ngā Ōwehenga whakarūnā.', desc_en: 'Successfully completed Level 2 Simplification.', emoji: '🧭' },
+            { id: 'l3', name_mi: 'He Rangatira', name_en: 'Haul Allocator', desc_mi: 'Kua whakaoti te Taumata 3 mō te tiritiri rawatanga.', desc_en: 'Successfully shared proportional snapper/wealth.', emoji: '🛶' },
+            { id: 'l4', name_mi: 'Tohunga Whakarākei', name_en: 'Master Painter', desc_mi: 'Kua whai piro ki te Taumata 4 o te Whare Whakaranu.', desc_en: 'Mastered precise ratios in the traditional paint mixer.', emoji: '🎨' }
+        ];
+
+        // Confetti Sparkle System
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        let confetti = [];
+        function resizeConfetti() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeConfetti);
+        resizeConfetti();
+
+        function createConfettiShower() {
+            confetti = [];
+            for (let i = 0; i < 150; i++) {
+                confetti.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 8 + 5,
+                    color: `hsl(${Math.random() * 360}, 90%, 60%)`,
+                    speedX: Math.random() * 3 - 1.5,
+                    speedY: Math.random() * 5 + 3,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 10 - 5
+                });
+            }
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let active = false;
+            confetti.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += p.rotationSpeed;
+                if (p.y < canvas.height) {
+                    active = true;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                    ctx.restore();
+                }
+            });
+            if (active) {
+                requestAnimationFrame(animateConfetti);
+            }
+        }
+
+        // Global functions for language and views
+        function getTranslation(key) {
+            return i18n[currentLang][key] || key;
+        }
+
+        function triggerBilingualLabels() {
+            // Document general items
+            document.getElementById("header-title").textContent = "Wharekura ā-Motu Tau 9-10";
+            
+            const langTextEl = document.getElementById("lang-text");
+            if (langTextEl) {
+                langTextEl.textContent = currentLang === 'mi' ? "English Support" : "Te Reo Māori";
+            }
+            
+            document.getElementById("score-label").textContent = currentLang === 'mi' ? "Piro" : "Score";
+            document.getElementById("glossary-btn-text").textContent = currentLang === 'mi' ? "Puka Kupu" : "Glossary";
+
+            // Home pane translations
+            document.getElementById("home-welcome-title").textContent = currentLang === 'mi' ? 
+                "Nau mai ki te Wharekura ā-Motu - Kēmū pāngarau... Tomo mai ki te Ao o te Ōwehenga!" :
+                "Welcome to Wharekura ā-Motu Maths! Step into the world of Ratios!";
+                
+            document.getElementById("home-welcome-desc").textContent = currentLang === 'mi' ? 
+                "Nau mai ki te tātari i ngā owehenga o Aotearoa. Whakapakari tō māramatanga ki ngā ōwehenga, ngā whakarūnātanga me te tiritiri rawa mā te ara ngahau!" : 
+                "Welcome to exploring Aotearoa ratio systems. Strengthen your understanding of ratios, simplification, and sharing resources in an engaging, interactive way!";
+                
+            document.getElementById("badges-section-title").innerHTML = currentLang === 'mi' ? 
+                "🏅 Ngā Tohu Rangatira" : 
+                "🏅 Elite Achievement Badges";
+
+            // Level 1 titles
+            document.querySelectorAll(".level-1-title-lbl").forEach(el => el.textContent = getTranslation("l1_title"));
+            document.querySelectorAll(".level-1-desc-lbl").forEach(el => el.textContent = getTranslation("l1_desc"));
+            // Level 2 titles
+            document.querySelectorAll(".level-2-title-lbl").forEach(el => el.textContent = getTranslation("l2_title"));
+            document.querySelectorAll(".level-2-desc-lbl").forEach(el => el.textContent = getTranslation("l2_desc"));
+            // Level 3 titles
+            document.querySelectorAll(".level-3-title-lbl").forEach(el => el.textContent = getTranslation("l3_title"));
+            document.querySelectorAll(".level-3-desc-lbl").forEach(el => el.textContent = getTranslation("l3_desc"));
+            // Level 4 titles
+            document.querySelectorAll(".level-4-title-lbl").forEach(el => el.textContent = getTranslation("l4_title"));
+            document.querySelectorAll(".level-4-desc-lbl").forEach(el => el.textContent = getTranslation("l4_desc"));
+
+            // Level 1 Sandbox translations
+            document.getElementById("sandbox-title").textContent = currentLang === 'mi' ? "🧪 Kaiwhakatika Ōwehenga" : "🧪 Ratio Sandbox Builder";
+            document.getElementById("sandbox-instructions").textContent = currentLang === 'mi' ? "Tāpirihia ngā rākau hei kite i te kōrero o te ōwehenga." : "Add elements to see how the ratio is written. Match proportions!";
+
+            // Level 2 titles
+            document.getElementById("l2-title").textContent = currentLang === 'mi' ? "Tōpūtanga Whakawehe" : "Common Divisors";
+            document.getElementById("l2-select-factor-lbl").textContent = currentLang === 'mi' ? "Whakawehe ki te:" : "Divide by factor:";
+            document.getElementById("l2-enter-ratio-lbl").textContent = currentLang === 'mi' ? "Tuhia te Ōwehenga Whakarūnā:" : "Enter simplified ratio:";
+            document.getElementById("l2-group-a-title").textContent = currentLang === 'mi' ? "Wāhanga A: Ngā Rawa" : "Part A items";
+            document.getElementById("l2-group-b-title").textContent = currentLang === 'mi' ? "Wāhanga B: Ngā Rawa" : "Part B items";
+
+            // Level 3 titles
+            document.getElementById("l3-header-lbl").textContent = currentLang === 'mi' ? "Te Tiritiri ā-Ōwehenga" : "Proportional Sharing";
+            document.getElementById("l3-guided-title").textContent = currentLang === 'mi' ? "He arapiki tautoko" : "Guided solver steps:";
+            document.getElementById("l3-step1-lbl").textContent = currentLang === 'mi' ? "Step 1: E hia ngā tūtohu katoa (ratio total parts)?" : "Step 1: Find total parts in the ratio?";
+            document.getElementById("l3-step2-lbl").textContent = currentLang === 'mi' ? "Step 2: E hia te nui o te tūtohu kotahi (one single part value)?" : "Step 2: Find the value representing one single part?";
+            document.getElementById("l3-step3-lbl").textContent = currentLang === 'mi' ? "Step 3: Tātaitai i ngā wehenga motuhake mō rātou:" : "Step 3: Multiply out the individual final shares:";
+            document.getElementById("l3-visual-summary-lbl").textContent = currentLang === 'mi' ? "Whakaaturanga Tāhei (Tape Diagram)" : "Interactive Visual Tape Diagram";
+
+            // Level 4 titles
+            document.getElementById("mixer-lab-title").textContent = currentLang === 'mi' ? "Te Kīhini Whakaranu Peita" : "Beaker Chemical Lab";
+            document.getElementById("recipe-card-lbl").textContent = currentLang === 'mi' ? "Te Whiriwhiri Ranunga (Formula Recipe):" : "Required Recipe Formula:";
+            document.getElementById("target-volume-lbl").textContent = currentLang === 'mi' ? "Te Rahinga Katoa (Total Volume):" : "Required Total Solution Volume:";
+            document.getElementById("painting-rafter-lbl").textContent = currentLang === 'mi' ? "Te Pou Whakarākei / Kowhaiwhai Scroll" : "Māori Kowhaiwhai Rafter Panel";
+
+            // Reload active levels to refresh languages on items dynamically
+            renderBadges();
+            if (activeTab === 1) renderL1Question();
+            if (activeTab === 2) loadL2Question();
+            if (activeTab === 3) loadL3Question();
+            if (activeTab === 4) loadL4RecipeChallenge();
+        }
+
+        // Active Tabs Navigation
+        let activeTab = 'home';
+        function switchTab(tabId) {
+            playSynthesizedSound('click');
+            activeTab = tabId;
+
+            // Hide all panes
+            document.querySelectorAll(".pane").forEach(p => p.classList.add("hidden"));
+            // Deactivate all navigation highlights
+            document.querySelectorAll(".tab-btn").forEach(b => {
+                b.classList.remove("bg-amber-500", "text-slate-950");
+                b.classList.add("bg-slate-800", "text-slate-300");
+            });
+
+            // Show active pane
+            const activePane = document.getElementById(`pane-${tabId}`);
+            if (activePane) activePane.classList.remove("hidden");
+
+            // Highlight button
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove("bg-slate-800", "text-slate-300");
+                activeBtn.classList.add("bg-amber-500", "text-slate-950");
+            }
+
+            // Init level-specific activities
+            if (tabId === 1) {
+                initLevel1();
+            } else if (tabId === 2) {
+                initLevel2();
+            } else if (tabId === 3) {
+                initLevel3();
+            } else if (tabId === 4) {
+                initLevel4();
+            } else {
+                renderBadges();
+            }
+        }
+
+        // Toggle Glossary Modal view
+        function toggleGlossary() {
+            playSynthesizedSound('click');
+            const m = document.getElementById("glossary-modal");
+            m.classList.toggle("hidden");
+        }
+
+        // Sound Toggle
+        document.getElementById("sound-toggle").addEventListener("click", () => {
+            soundEnabled = !soundEnabled;
+            document.getElementById("sound-toggle").innerHTML = soundEnabled ? "🔊" : "🔇";
+            playSynthesizedSound('click');
+        });
+
+        // Language toggle event listener
+        const langToggleEl = document.getElementById("lang-toggle");
+        if (langToggleEl) {
+            langToggleEl.addEventListener("click", () => {
+                currentLang = currentLang === 'mi' ? 'en' : 'mi';
+                playSynthesizedSound('click');
+                triggerBilingualLabels();
+            });
+        }
+
+        // Add badge helper
+        function awardBadge(badgeId) {
+            if (!badgesEarned.includes(badgeId)) {
+                badgesEarned.push(badgeId);
+                playSynthesizedSound('win');
+                createConfettiShower();
+                
+                // Show floating award card on UI
+                const conf = badgesConfig.find(b => b.id === badgeId);
+                const title = currentLang === 'mi' ? conf.name_mi : conf.name_en;
+                
+                const banner = document.createElement("div");
+                banner.className = "fixed bottom-5 right-5 bg-slate-900 border-2 border-amber-500 p-4 rounded-xl shadow-2xl z-50 flex items-center gap-3 animate-slideIn max-w-sm";
+                banner.innerHTML = `
+                    <div class="text-4xl">${conf.emoji}</div>
+                    <div>
+                        <div class="text-xs text-amber-400 font-extrabold uppercase">Tohu Kua Whiwhi / New Badge!</div>
+                        <div class="text-sm font-black text-white">${title}</div>
+                    </div>
+                `;
+                document.body.appendChild(banner);
+                setTimeout(() => { banner.remove(); }, 4000);
+
+                renderBadges();
+            }
+        }
+
+        // Render badges earned on home pane
+        function renderBadges() {
+            const container = document.getElementById("badges-container");
+            container.innerHTML = "";
+            
+            badgesConfig.forEach(badge => {
+                const earned = badgesEarned.includes(badge.id);
+                const name = currentLang === 'mi' ? badge.name_mi : badge.name_en;
+                const desc = currentLang === 'mi' ? badge.desc_mi : badge.desc_en;
+                
+                container.innerHTML += `
+                    <div class="flex items-center gap-3 p-3 rounded-xl border ${earned ? 'bg-slate-900 border-amber-500/50 shadow-md' : 'bg-slate-950/40 border-slate-800 opacity-40'}">
+                        <div class="text-3xl ${earned ? 'grayscale-0 animate-bounce' : 'grayscale'}">${badge.emoji}</div>
+                        <div>
+                            <div class="text-xs font-bold text-white">${name}</div>
+                            <div class="text-[10px] text-slate-400 leading-tight">${desc}</div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // ==========================================
+        // LEVEL 1: Introduction to Ratios Engine
+        // ==========================================
+        function initLevel1() {
+            l1CurrentIndex = 0;
+            updateSandboxVisuals();
+            renderL1Question();
+        }
+
+        function adjustSandbox(color, delta) {
+            playSynthesizedSound('click');
+            if (color === 'red') {
+                sandboxRedCount = Math.max(1, Math.min(12, sandboxRedCount + delta));
+                document.getElementById("num-kumara").textContent = sandboxRedCount;
+            } else {
+                sandboxYellowCount = Math.max(1, Math.min(12, sandboxYellowCount + delta));
+                document.getElementById("num-taro").textContent = sandboxYellowCount;
+            }
+            updateSandboxVisuals();
+        }
+
+        function getGCD(a, b) {
+            return b === 0 ? a : getGCD(b, a % b);
+        }
+
+        function updateSandboxVisuals() {
+            const visualContainer = document.getElementById("sandbox-visuals-container");
+            visualContainer.innerHTML = "";
+
+            // Render red items (Kūmara)
+            for (let i = 0; i < sandboxRedCount; i++) {
+                visualContainer.innerHTML += `
+                    <div class="w-10 h-10 bg-rose-600 rounded-xl flex items-center justify-center font-bold text-lg shadow-lg border border-rose-500 animate-scaleUp">
+                        🔴
+                    </div>
+                `;
+            }
+
+            // Render yellow items (Taro)
+            for (let i = 0; i < sandboxYellowCount; i++) {
+                visualContainer.innerHTML += `
+                    <div class="w-10 h-10 bg-amber-400 rounded-xl flex items-center justify-center font-bold text-lg shadow-lg border border-amber-300 animate-scaleUp">
+                        🟡
+                    </div>
+                `;
+            }
+
+            // Update labels
+            document.getElementById("sandbox-ratio").textContent = `${sandboxRedCount} : ${sandboxYellowCount}`;
+            const gcd = getGCD(sandboxRedCount, sandboxYellowCount);
+            const simLeft = sandboxRedCount / gcd;
+            const simRight = sandboxYellowCount / gcd;
+            document.getElementById("sandbox-ratio-simplified").textContent = 
+                currentLang === 'mi' ? `Simplest: ${simLeft} : ${simRight}` : `Simplified form: ${simLeft} : ${simRight}`;
+        }
+
+        function renderL1Question() {
+            const q = l1Questions[l1CurrentIndex];
+            document.getElementById("l1-q-curr").textContent = l1CurrentIndex + 1;
+            document.getElementById("l1-progress-bar").style.width = `${(l1CurrentIndex + 1) * 20}%`;
+            document.getElementById("l1-question-text").textContent = currentLang === 'mi' ? q.mi : q.en;
+
+            // Render localized items for question preview
+            const visualsBlock = document.getElementById("l1-question-visuals");
+            visualsBlock.innerHTML = "";
+            for (let i = 0; i < q.red; i++) {
+                visualsBlock.innerHTML += `<span class="text-xl">🔴</span>`;
+            }
+            for (let i = 0; i < q.yellow; i++) {
+                visualsBlock.innerHTML += `<span class="text-xl">🟡</span>`;
+            }
+
+            // Options Grid
+            const grid = document.getElementById("l1-options-grid");
+            grid.innerHTML = "";
+            q.options.forEach(opt => {
+                grid.innerHTML += `
+                    <button onclick="submitL1Answer('${opt}')" class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl transition-all border border-slate-700 text-center text-lg active:scale-95 shadow-md">
+                        ${opt}
+                    </button>
+                `;
+            });
+
+            // Hide feedback
+            document.getElementById("l1-feedback").className = "hidden p-4 rounded-xl font-semibold flex items-center justify-between";
+        }
+
+        function submitL1Answer(selectedOption) {
+            const q = l1Questions[l1CurrentIndex];
+            const feedback = document.getElementById("l1-feedback");
+            feedback.classList.remove("hidden");
+
+            if (selectedOption === q.correct) {
+                playSynthesizedSound('correct');
+                feedback.className = "p-4 rounded-xl font-semibold flex items-center justify-between bg-emerald-950 border border-emerald-800 text-emerald-400";
+                feedback.innerHTML = `
+                    <div>
+                        <span class="block text-sm font-bold">${currentLang === 'mi' ? 'Mīharo! Whakaharahara!' : 'Spectacular! Correct!'}</span>
+                        <span class="text-xs text-slate-300">
+                            ${currentLang === 'mi' ? `Ko te ōwehenga ko ${q.correct}. Ina whakarūnāhia, ko ${q.simplified}.` : `The ratio matches ${q.correct}. Simplified, it is ${q.simplified}.`}
+                        </span>
+                    </div>
+                    <button onclick="nextL1Question()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-2 rounded-lg font-bold transition-all shadow-md">
+                        ${currentLang === 'mi' ? 'Panuku' : 'Next'} &rarr;
+                    </button>
+                `;
+                totalScore += 15;
+                document.getElementById("score-val").textContent = totalScore;
+            } else {
+                playSynthesizedSound('incorrect');
+                feedback.className = "p-4 rounded-xl font-semibold flex items-center justify-between bg-rose-950 border border-rose-800 text-rose-400";
+                feedback.innerHTML = `
+                    <div>
+                        <span class="block text-sm font-bold">${currentLang === 'mi' ? 'E hē! Whakamātau anō.' : 'Incorrect, check the parts sequence.'}</span>
+                        <span class="text-xs text-slate-300">
+                            ${currentLang === 'mi' ? `Titiro ki te raupapatanga o ngā kūmara me ngā tāro.` : `Order matters! Identify red to yellow respectively.`}
+                        </span>
+                    </div>
+                `;
+            }
+        }
+
+        function nextL1Question() {
+            l1CurrentIndex++;
+            if (l1CurrentIndex < l1Questions.length) {
+                renderL1Question();
+            } else {
+                // Done with Level 1!
+                playSynthesizedSound('win');
+                awardBadge('l1');
+                const feedback = document.getElementById("l1-feedback");
+                feedback.className = "p-6 rounded-xl font-semibold flex flex-col items-center justify-center bg-slate-900 border-2 border-emerald-500 text-white gap-3 text-center";
+                feedback.innerHTML = `
+                    <div class="text-4xl">🎉🌱</div>
+                    <h4 class="font-extrabold text-xl">${currentLang === 'mi' ? 'Ka mau te wehi! Kua oti te Taumata 1!' : 'Awesome! Level 1 Completed!'}</h4>
+                    <p class="text-sm text-slate-400">${currentLang === 'mi' ? 'Kua mārama koe ki ngā ōwehenga tuatahi. Inaianei, tēnā haere ki te Whakarūnā!' : 'You have mastered the foundations of ratio constructs. Proceed to simplify!'}</p>
+                    <button onclick="switchTab(2)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-6 py-2.5 rounded-xl font-black mt-2 shadow-lg">
+                        ${currentLang === 'mi' ? 'Huri ki te Taumata 2' : 'Unlock Level 2'} &rarr;
+                    </button>
+                `;
+            }
+        }
+
+        // ==========================================
+        // LEVEL 2: Simplifying Ratios Engine
+        // ==========================================
+        function initLevel2() {
+            l2CurrentQuestionIndex = 0;
+            l2ChosenFactor = 1;
+            loadL2Question();
+        }
+
+        function loadL2Question() {
+            const q = l2Questions[l2CurrentQuestionIndex];
+            l2ChosenFactor = 1;
+
+            document.getElementById("l2-q-curr-num").textContent = l2CurrentQuestionIndex + 1;
+            document.getElementById("l2-target-ratio-lbl").textContent = `${q.itemsA} : ${q.itemsB}`;
+            document.getElementById("l2-applied-factor").textContent = 
+                currentLang === 'mi' ? `Hātepe: / 1 (Kāore i whakarōpūhia)` : `Divisor: / 1 (Ungrouped)`;
+
+            // Clear inputs
+            document.getElementById("l2-ans-left").value = "";
+            document.getElementById("l2-ans-right").value = "";
+
+            // Hide Level 2 feedback
+            document.getElementById("l2-feedback-box").className = "hidden p-4 rounded-xl font-bold flex items-center justify-between";
+
+            // Load Divisor Factor buttons dynamically
+            const factorsContainer = document.getElementById("l2-factors-grid");
+            factorsContainer.innerHTML = "";
+
+            // Include factors of the numbers plus incorrect ones to teach math exploration
+            const allowedDivisors = [2, 3, 4, 5, 6, 7, 8, 9].filter(n => q.itemsA % n === 0 && q.itemsB % n === 0);
+            if (allowedDivisors.length === 0 || !allowedDivisors.includes(q.gcf)) {
+                allowedDivisors.push(q.gcf);
+            }
+            // Sort unique divisors
+            const uniqueDivisors = [...new Set(allowedDivisors)].sort((a, b) => a - b);
+
+            uniqueDivisors.forEach(factor => {
+                factorsContainer.innerHTML += `
+                    <button onclick="applyL2Divisor(${factor})" class="bg-emerald-950 border border-emerald-700 hover:bg-emerald-800 text-emerald-400 font-extrabold px-4 py-2 rounded-xl transition-all shadow-md active:scale-95 text-sm">
+                        ÷ ${factor}
+                    </button>
+                `;
+            });
+
+            // If only 1 is factor (prime ratios), allow dividing by 1
+            if (uniqueDivisors.length === 0) {
+                factorsContainer.innerHTML = `
+                    <button onclick="applyL2Divisor(1)" class="bg-emerald-950 border border-emerald-700 text-emerald-400 font-extrabold px-4 py-2 rounded-xl transition-all text-sm">
+                        ÷ 1
+                    </button>
+                `;
+            }
+
+            renderL2VisualGrouping();
+        }
+
+        function applyL2Divisor(factor) {
+            playSynthesizedSound('click');
+            l2ChosenFactor = factor;
+            document.getElementById("l2-applied-factor").textContent = 
+                currentLang === 'mi' ? `Hātepe: / ${factor} (Whakarōpūhia)` : `Divisor: / ${factor} (Regrouped)`;
+
+            renderL2VisualGrouping();
+        }
+
+        function renderL2VisualGrouping() {
+            const q = l2Questions[l2CurrentQuestionIndex];
+            const groupA = document.getElementById("l2-visual-group-a");
+            const groupB = document.getElementById("l2-visual-group-b");
+
+            groupA.innerHTML = "";
+            groupB.innerHTML = "";
+
+            // Part A rendering
+            // Group items into micro-boxes to visually show grouping
+            const numGroupsA = Math.floor(q.itemsA / l2ChosenFactor);
+            const remainderA = q.itemsA % l2ChosenFactor;
+
+            for (let g = 0; g < numGroupsA; g++) {
+                // Box container representing a group of size 'l2ChosenFactor'
+                let groupHtml = `<div class="bg-rose-900/30 border border-rose-800 p-1.5 rounded-lg flex flex-wrap gap-1 items-center justify-center relative">`;
+                for (let i = 0; i < l2ChosenFactor; i++) {
+                    groupHtml += `<span class="text-base">🔴</span>`;
+                }
+                // Add a small divider label
+                if (l2ChosenFactor > 1) {
+                    groupHtml += `<span class="absolute -top-2 -right-2 bg-rose-700 text-[8px] px-1 rounded-full text-white font-extrabold">${l2ChosenFactor}</span>`;
+                }
+                groupHtml += `</div>`;
+                groupA.innerHTML += groupHtml;
+            }
+            if (remainderA > 0) {
+                let remHtml = `<div class="bg-rose-900/10 border border-dashed border-rose-800 p-1 flex gap-1">`;
+                for (let r = 0; r < remainderA; r++) {
+                    remHtml += `<span class="text-sm">🔴</span>`;
+                }
+                remHtml += `</div>`;
+                groupA.innerHTML += remHtml;
+            }
+
+            // Part B rendering
+            const numGroupsB = Math.floor(q.itemsB / l2ChosenFactor);
+            const remainderB = q.itemsB % l2ChosenFactor;
+
+            for (let g = 0; g < numGroupsB; g++) {
+                let groupHtml = `<div class="bg-amber-900/30 border border-amber-800 p-1.5 rounded-lg flex flex-wrap gap-1 items-center justify-center relative">`;
+                for (let i = 0; i < l2ChosenFactor; i++) {
+                    groupHtml += `<span class="text-base">🟡</span>`;
+                }
+                if (l2ChosenFactor > 1) {
+                    groupHtml += `<span class="absolute -top-2 -right-2 bg-amber-600 text-[8px] px-1 rounded-full text-slate-900 font-extrabold">${l2ChosenFactor}</span>`;
+                }
+                groupHtml += `</div>`;
+                groupB.innerHTML += groupHtml;
+            }
+            if (remainderB > 0) {
+                let remHtml = `<div class="bg-amber-900/10 border border-dashed border-amber-800 p-1 flex gap-1">`;
+                for (let r = 0; r < remainderB; r++) {
+                    remHtml += `<span class="text-sm">🟡</span>`;
+                }
+                remHtml += `</div>`;
+                groupB.innerHTML += remHtml;
+            }
+        }
+
+        // Validate Level 2 answers
+        document.getElementById("l2-check-btn").addEventListener("click", () => {
+            const q = l2Questions[l2CurrentQuestionIndex];
+            const valLeft = parseInt(document.getElementById("l2-ans-left").value);
+            const valRight = parseInt(document.getElementById("l2-ans-right").value);
+
+            const feedback = document.getElementById("l2-feedback-box");
+            feedback.classList.remove("hidden");
+
+            if (valLeft === q.correctLeft && valRight === q.correctRight) {
+                // Successful Simplification
+                playSynthesizedSound('correct');
+                feedback.className = "p-4 rounded-xl font-bold flex items-center justify-between bg-emerald-950 border border-emerald-800 text-emerald-400";
+                feedback.innerHTML = `
+                    <div>
+                        <span class="block text-sm font-black">${currentLang === 'mi' ? 'Ka rāwe! Kua kitea e koe!' : 'Fantastic work! You simplified it.'}</span>
+                        <span class="text-xs text-slate-300">
+                            ${currentLang === 'mi' ? `Kua whakawehe i te ōwehenga ki te ${q.gcf}, ā, ko te hua ko ${q.correctLeft} : ${q.correctRight}.` : `Dividing both sides by GCF ${q.gcf} results in the simplified ratio ${q.correctLeft} : ${q.correctRight}.`}
+                        </span>
+                    </div>
+                    <button onclick="nextL2Question()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-5 py-2 rounded-xl font-black transition-all shadow-md">
+                        ${currentLang === 'mi' ? 'Panuku' : 'Next'} &rarr;
+                    </button>
+                `;
+                totalScore += 25;
+                document.getElementById("score-val").textContent = totalScore;
+            } else {
+                playSynthesizedSound('incorrect');
+                feedback.className = "p-4 rounded-xl font-bold flex flex-col bg-rose-950 border border-rose-800 text-rose-400 gap-2";
+                feedback.innerHTML = `
+                    <div class="flex items-center justify-between w-full">
+                        <div>
+                            <span class="block text-sm font-black">${currentLang === 'mi' ? 'Hē tēnei rongoā.' : 'Incorrect simplified values.'}</span>
+                            <span class="text-xs text-slate-300">
+                                ${currentLang === 'mi' ? `Me whakamahi i te whakawehe nui rawa hei whakarōpū.` : `Look closely at the visuals. Use the Divisor ÷${q.gcf} to help you grouping.`}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+
+        function nextL2Question() {
+            l2CurrentQuestionIndex++;
+            if (l2CurrentQuestionIndex < l2Questions.length) {
+                loadL2Question();
+            } else {
+                playSynthesizedSound('win');
+                awardBadge('l2');
+                const feedback = document.getElementById("l2-feedback-box");
+                feedback.className = "p-6 rounded-xl font-semibold flex flex-col items-center justify-center bg-slate-900 border-2 border-emerald-500 text-white gap-3 text-center";
+                feedback.innerHTML = `
+                    <div class="text-4xl">🎉🧭</div>
+                    <h4 class="font-extrabold text-xl">${currentLang === 'mi' ? 'Mīharo! Kua oti te Taumata 2!' : 'Perfect! Level 2 Completed!'}</h4>
+                    <p class="text-sm text-slate-400">${currentLang === 'mi' ? 'Inaianei, kua rite koe ki te tiritiri i ngā rawa me ngā tāmure.' : 'You have mastered simplifying ratios. Next, let us test proportional resource sharing!'}</p>
+                    <button onclick="switchTab(3)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-6 py-2.5 rounded-xl font-black mt-2 shadow-lg">
+                        ${currentLang === 'mi' ? 'Huri ki te Taumata 3' : 'Unlock Level 3'} &rarr;
+                    </button>
+                `;
+            }
+        }
+
+        // ==========================================
+        // LEVEL 3: Proportional Sharing Engine
+        // ==========================================
+        function initLevel3() {
+            l3CurrentIndex = 0;
+            l3CurrentStep = 1;
+            loadL3Question();
+        }
+
+        function loadL3Question() {
+            const q = l3Questions[l3CurrentIndex];
+            l3CurrentStep = 1;
+
+            document.getElementById("l3-q-curr").textContent = l3CurrentIndex + 1;
+            document.getElementById("l3-story-text").textContent = currentLang === 'mi' ? q.story_mi : q.story_en;
+
+            // Reset forms and disable state
+            const inpParts = document.getElementById("l3-input-parts");
+            inpParts.value = "";
+            inpParts.disabled = false;
+            inpParts.className = "flex-1 bg-slate-900 border border-slate-700 px-4 py-2 rounded-lg text-white font-bold focus:outline-none focus:border-amber-500";
+
+            const inpVal = document.getElementById("l3-input-value-part");
+            inpVal.value = "";
+            inpVal.disabled = true;
+            inpVal.className = "flex-1 bg-slate-950 border border-slate-800 px-4 py-2 rounded-lg text-slate-600 font-bold focus:outline-none cursor-not-allowed";
+
+            const verify2 = document.getElementById("l3-verify-2");
+            verify2.disabled = true;
+            verify2.className = "bg-slate-800 text-slate-500 px-4 py-2 rounded-lg font-bold border border-slate-600 cursor-not-allowed";
+
+            const shareA = document.getElementById("l3-input-share-a");
+            shareA.value = "";
+            shareA.disabled = true;
+            shareA.className = "w-full bg-slate-950 border border-slate-800 px-3 py-2 rounded-lg text-slate-600 font-bold cursor-not-allowed";
+
+            const shareB = document.getElementById("l3-input-share-b");
+            shareB.value = "";
+            shareB.disabled = true;
+            shareB.className = "w-full bg-slate-950 border border-slate-800 px-3 py-2 rounded-lg text-slate-600 font-bold cursor-not-allowed";
+
+            const finalBtn = document.getElementById("l3-final-submit-btn");
+            finalBtn.disabled = true;
+            finalBtn.className = "w-full bg-slate-800 text-slate-500 font-black py-3 rounded-xl transition-all shadow-md cursor-not-allowed";
+
+            // Update individual label names
+            document.getElementById("l3-person-a-lbl").textContent = `${q.personA_name} (${q.ratioA} parts):`;
+            document.getElementById("l3-person-b-lbl").textContent = `${q.personB_name} (${q.ratioB} parts):`;
+
+            // Reset Visual Tape diagram segments representation
+            document.getElementById("l3-tape-total-bubble").textContent = 
+                currentLang === 'mi' ? `Raukaha Katoa: ${q.total}` : `Total Quantity: ${q.total}`;
+
+            // Hide success alerts
+            document.getElementById("l3-feedback-alert").classList.add("hidden");
+
+            renderL3TapeDiagram(false); // Render initial blank tape segments
+        }
+
+        function renderL3TapeDiagram(solved, solvedUnitVal = 0) {
+            const q = l3Questions[l3CurrentIndex];
+            const tapeContainer = document.getElementById("l3-tape-container");
+            tapeContainer.innerHTML = "";
+
+            // Create Person A row segments
+            let rowAHtml = `
+                <div class="space-y-1">
+                    <span class="text-xs font-bold text-rose-400 block">${q.personA_name} (Ratio Part: ${q.ratioA})</span>
+                    <div class="flex gap-1.5">
+            `;
+            for (let i = 0; i < q.ratioA; i++) {
+                rowAHtml += `
+                    <div class="flex-1 bg-rose-600 h-11 rounded-lg border border-rose-500 flex items-center justify-center font-extrabold text-white text-xs shadow-inner animate-scaleUp">
+                        ${solved ? solvedUnitVal : '?'}
+                    </div>
+                `;
+            }
+            rowAHtml += `</div></div>`;
+
+            // Create Person B row segments
+            let rowBHtml = `
+                <div class="space-y-1">
+                    <span class="text-xs font-bold text-amber-400 block">${q.personB_name} (Ratio Part: ${q.ratioB})</span>
+                    <div class="flex gap-1.5">
+            `;
+            for (let i = 0; i < q.ratioB; i++) {
+                rowBHtml += `
+                    <div class="flex-1 bg-amber-500 h-11 rounded-lg border border-amber-400 flex items-center justify-center font-extrabold text-slate-900 text-xs shadow-inner animate-scaleUp">
+                        ${solved ? solvedUnitVal : '?'}
+                    </div>
+                `;
+            }
+            rowBHtml += `</div></div>`;
+
+            tapeContainer.innerHTML = rowAHtml + rowBHtml;
+        }
+
+        function checkL3Step(step) {
+            const q = l3Questions[l3CurrentIndex];
+            if (step === 1) {
+                const val = parseInt(document.getElementById("l3-input-parts").value);
+                if (val === q.correctParts) {
+                    playSynthesizedSound('correct');
+                    // Unlock step 2
+                    l3CurrentStep = 2;
+                    document.getElementById("l3-input-parts").disabled = true;
+                    document.getElementById("l3-input-parts").className = "flex-1 bg-slate-950 border border-slate-800 px-4 py-2 rounded-lg text-emerald-400 font-bold cursor-not-allowed";
+                    
+                    const inpVal = document.getElementById("l3-input-value-part");
+                    inpVal.disabled = false;
+                    inpVal.className = "flex-1 bg-slate-900 border border-slate-700 px-4 py-2 rounded-lg text-white font-bold focus:outline-none focus:border-amber-500";
+                    
+                    const verify2 = document.getElementById("l3-verify-2");
+                    verify2.disabled = false;
+                    verify2.className = "bg-slate-800 hover:bg-slate-700 text-amber-400 px-4 py-2 rounded-lg font-bold border border-slate-600";
+                } else {
+                    playSynthesizedSound('incorrect');
+                }
+            } else if (step === 2) {
+                const val = parseInt(document.getElementById("l3-input-value-part").value);
+                if (val === q.correctSingleValue) {
+                    playSynthesizedSound('correct');
+                    // Unlock step 3
+                    l3CurrentStep = 3;
+                    document.getElementById("l3-input-value-part").disabled = true;
+                    document.getElementById("l3-input-value-part").className = "flex-1 bg-slate-950 border border-slate-800 px-4 py-2 rounded-lg text-emerald-400 font-bold cursor-not-allowed";
+                    document.getElementById("l3-verify-2").disabled = true;
+                    document.getElementById("l3-verify-2").className = "bg-slate-800 text-slate-500 px-4 py-2 rounded-lg font-bold border border-slate-600 cursor-not-allowed";
+
+                    const shareA = document.getElementById("l3-input-share-a");
+                    shareA.disabled = false;
+                    shareA.className = "w-full bg-slate-900 border border-slate-700 px-3 py-2 rounded-lg text-white font-bold focus:outline-none focus:border-amber-500";
+
+                    const shareB = document.getElementById("l3-input-share-b");
+                    shareB.disabled = false;
+                    shareB.className = "w-full bg-slate-900 border border-slate-700 px-3 py-2 rounded-lg text-white font-bold focus:outline-none focus:border-amber-500";
+
+                    const finalBtn = document.getElementById("l3-final-submit-btn");
+                    finalBtn.disabled = false;
+                    finalBtn.className = "w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-black py-3 rounded-xl transition-all shadow-lg border-b-4 border-amber-700 active:border-b-0";
+
+                    // Update Tape diagram to show values dynamically solved!
+                    renderL3TapeDiagram(true, q.correctSingleValue);
+                } else {
+                    playSynthesizedSound('incorrect');
+                }
+            }
+        }
+
+        function checkL3Final() {
+            const q = l3Questions[l3CurrentIndex];
+            const valA = parseInt(document.getElementById("l3-input-share-a").value);
+            const valB = parseInt(document.getElementById("l3-input-share-b").value);
+
+            const alertBox = document.getElementById("l3-feedback-alert");
+            alertBox.classList.remove("hidden");
+
+            if (valA === q.correctShareA && valB === q.correctShareB) {
+                playSynthesizedSound('correct');
+                alertBox.className = "p-4 rounded-xl font-bold flex items-center justify-between bg-emerald-950 border border-emerald-800 text-emerald-400 animate-slideIn";
+                alertBox.innerHTML = `
+                    <div>
+                        <span class="block text-sm font-black">${currentLang === 'mi' ? 'Ae rā! Tika tēnei tiritiritanga!' : 'Awesome, accurate distribution!'}</span>
+                        <span class="text-xs text-slate-300">
+                            ${currentLang === 'mi' ? `I whiwhi a ${q.personA_name} i te ${q.correctShareA}, ā, i whiwhi a ${q.personB_name} i te ${q.correctShareB}.` : `${q.personA_name} receives ${q.correctShareA} units and ${q.personB_name} receives ${q.correctShareB} units.`}
+                        </span>
+                    </div>
+                    <button onclick="nextL3Question()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-5 py-2 rounded-xl font-black shadow-lg">
+                        ${currentLang === 'mi' ? 'Panuku' : 'Next'} &rarr;
+                    </button>
+                `;
+                totalScore += 35;
+                document.getElementById("score-val").textContent = totalScore;
+            } else {
+                playSynthesizedSound('incorrect');
+                alertBox.className = "p-4 rounded-xl font-bold flex flex-col bg-rose-950 border border-rose-800 text-rose-400 gap-2";
+                alertBox.innerHTML = `
+                    <div class="flex items-center justify-between w-full">
+                        <div>
+                            <span class="block text-sm font-black">${currentLang === 'mi' ? 'Kaore i te rite ngā rahinga.' : 'Distribution math error.'}</span>
+                            <span class="text-xs text-slate-300">
+                                ${currentLang === 'mi' ? `Whakareatia te rahinga o te tūtohu kotahi (${q.correctSingleValue}) ki ngā owehenga.` : `Multiply the segment value (${q.correctSingleValue}) by ratio parts.`}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function nextL3Question() {
+            l3CurrentIndex++;
+            if (l3CurrentIndex < l3Questions.length) {
+                loadL3Question();
+            } else {
+                playSynthesizedSound('win');
+                awardBadge('l3');
+                const feedback = document.getElementById("l3-feedback-alert");
+                feedback.className = "p-6 rounded-xl font-semibold flex flex-col items-center justify-center bg-slate-900 border-2 border-emerald-500 text-white gap-3 text-center";
+                feedback.innerHTML = `
+                    <div class="text-4xl">🎉🛶</div>
+                    <h4 class="font-extrabold text-xl">${currentLang === 'mi' ? 'Haramai te Kōpua! Kua oti te Taumata 3!' : 'Outstanding! Level 3 Completed!'}</h4>
+                    <p class="text-sm text-slate-400">${currentLang === 'mi' ? 'Inaianei kua reri koe mō te wero whakamutunga - te Lab Whakaranu Peita!' : 'Now you are fully prepared for the final elite challenge: The Paint Mixing Lab!'}</p>
+                    <button onclick="switchTab(4)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-6 py-2.5 rounded-xl font-black mt-2 shadow-lg">
+                        ${currentLang === 'mi' ? 'Huri ki te Taumata 4' : 'Unlock Level 4'} &rarr;
+                    </button>
+                `;
+            }
+        }
+
+        // ==========================================
+        // LEVEL 4: Paint Mixing Lab Engine
+        // ==========================================
+        function initLevel4() {
+            l4CurrentIndex = 0;
+            clearPeitaMixer();
+            loadL4RecipeChallenge();
+        }
+
+        // Setup individual recipe missions
+        function loadL4RecipeChallenge() {
+            const q = l4Questions[l4CurrentIndex];
+
+            const name = currentLang === 'mi' ? q.mi_name : q.en_name;
+            document.getElementById("l4-mission-title").textContent = name;
+            document.getElementById("l4-target-mixture").textContent = name;
+            
+            document.getElementById("l4-target-ratio").textContent = `${q.redRatio} : ${q.yellowRatio} : ${q.waterRatio}`;
+            
+            document.getElementById("req-red-ratio-lbl").textContent = `${q.redRatio} ${currentLang === 'mi' ? 'Wāhanga' : 'Parts'}`;
+            document.getElementById("req-yellow-ratio-lbl").textContent = `${q.yellowRatio} ${currentLang === 'mi' ? 'Wāhanga' : 'Parts'}`;
+
+            document.getElementById("l4-target-volume").textContent = `${q.totalVolume} ml`;
+
+            // Reset visual container rafter
+            document.getElementById("kowhaiwhai-scroll-path-1").setAttribute("stroke", "#475569");
+            document.getElementById("kowhaiwhai-scroll-path-2").setAttribute("stroke", "#475569");
+            document.getElementById("kowhaiwhai-bulb-1").setAttribute("fill", "#334155");
+            document.getElementById("kowhaiwhai-bulb-2").setAttribute("fill", "#334155");
+            document.getElementById("kowhaiwhai-bulb-3").setAttribute("fill", "#334155");
+            document.getElementById("kowhaiwhai-bulb-4").setAttribute("fill", "#334155");
+
+            document.getElementById("l4-mixture-color-preview").textContent = currentLang === 'mi' ? "WHARE WHAKARANU KĀORE I TE PIHO" : "EMPTY BEAKER";
+            document.getElementById("l4-mixture-color-preview").style.backgroundColor = "";
+            document.getElementById("l4-mixture-color-preview").style.color = "";
+
+            // Hide success overlay
+            document.getElementById("l4-feedback-alert").classList.add("hidden");
+
+            clearPeitaMixer();
+        }
+
+        function pumpIngredient(color, val) {
+            playSynthesizedSound('click');
+            if (color === 'red') {
+                l4RedMix = Math.max(0, Math.min(400, l4RedMix + val));
+            } else if (color === 'yellow') {
+                l4YellowMix = Math.max(0, Math.min(400, l4YellowMix + val));
+            } else if (color === 'water') {
+                l4WaterMix = Math.max(0, Math.min(400, l4WaterMix + val));
+            }
+            updateMixerVisuals();
+        }
+
+        function clearPeitaMixer() {
+            l4RedMix = 0;
+            l4YellowMix = 0;
+            l4WaterMix = 0;
+            updateMixerVisuals();
+        }
+
+        function updateMixerVisuals() {
+            // Update cylinders heights
+            // Set scale height up to 200ml = 100%
+            document.getElementById("fill-tube-red").style.height = `${Math.min(100, (l4RedMix / 200) * 100)}%`;
+            document.getElementById("fill-tube-red-val").textContent = l4RedMix;
+
+            document.getElementById("fill-tube-yellow").style.height = `${Math.min(100, (l4YellowMix / 200) * 100)}%`;
+            document.getElementById("fill-tube-yellow-val").textContent = l4YellowMix;
+
+            document.getElementById("fill-tube-water").style.height = `${Math.min(100, (l4WaterMix / 200) * 100)}%`;
+            document.getElementById("fill-tube-water-val").textContent = l4WaterMix;
+
+            // Update custom status labels
+            const total = l4RedMix + l4YellowMix + l4WaterMix;
+            document.getElementById("l4-current-total-volume").textContent = `${total} ml`;
+
+            // Display current ratio simplified or raw
+            if (total > 0) {
+                const gcd = getGCD(l4RedMix, getGCD(l4YellowMix, l4WaterMix));
+                const sRed = l4RedMix / (gcd || 1);
+                const sYellow = l4YellowMix / (gcd || 1);
+                const sWater = l4WaterMix / (gcd || 1);
+                document.getElementById("l4-current-ratio-display").textContent = `${sRed} : ${sYellow} : ${sWater}`;
+
+                // Dynamically update the color preview bar according to approximate color mix
+                const r = Math.min(255, Math.floor((l4RedMix / total) * 255 * 1.5 + (l4YellowMix / total) * 120));
+                const g = Math.min(255, Math.floor((l4YellowMix / total) * 255 + (l4RedMix / total) * 30));
+                const b = Math.min(255, Math.floor((l4WaterMix / total) * 255));
+                
+                const rgbString = `rgb(${r}, ${g}, ${b})`;
+                const preview = document.getElementById("l4-mixture-color-preview");
+                preview.style.backgroundColor = rgbString;
+                preview.style.color = (r*0.299 + g*0.587 + b*0.114) > 186 ? "#000000" : "#ffffff";
+                preview.textContent = currentLang === 'mi' ? "Whakaranunga Kūreititanga" : "Active Custom Mix Color";
+            } else {
+                document.getElementById("l4-current-ratio-display").textContent = "0 : 0 : 0";
+                const preview = document.getElementById("l4-mixture-color-preview");
+                preview.style.backgroundColor = "";
+                preview.style.color = "";
+                preview.textContent = currentLang === 'mi' ? "WHARE WHAKARANU KĀORE I TE PIHO" : "EMPTY BEAKER";
+            }
+        }
+
+        function mixAndValidatePeita() {
+            const q = l4Questions[l4CurrentIndex];
+
+            if (l4RedMix === q.correctRed && l4YellowMix === q.correctYellow && l4WaterMix === q.correctWater) {
+                // Correct ratios matched perfectly
+                playSynthesizedSound('correct');
+                createConfettiShower();
+
+                // Paint the Kowhaiwhai scroll panel on the screen
+                document.getElementById("kowhaiwhai-scroll-path-1").setAttribute("stroke", q.hexColor);
+                document.getElementById("kowhaiwhai-scroll-path-2").setAttribute("stroke", "#f59e0b"); // golden pathways
+                document.getElementById("kowhaiwhai-bulb-1").setAttribute("fill", q.hexColor);
+                document.getElementById("kowhaiwhai-bulb-2").setAttribute("fill", q.hexColor);
+                document.getElementById("kowhaiwhai-bulb-3").setAttribute("fill", q.hexColor);
+                document.getElementById("kowhaiwhai-bulb-4").setAttribute("fill", q.hexColor);
+
+                const alertBox = document.getElementById("l4-feedback-alert");
+                alertBox.classList.remove("hidden");
+                alertBox.scrollIntoView({ behavior: 'smooth' });
+
+                totalScore += 50;
+                document.getElementById("score-val").textContent = totalScore;
+            } else {
+                // Incorrect proportion setup
+                playSynthesizedSound('incorrect');
+                const preview = document.getElementById("l4-mixture-color-preview");
+                preview.textContent = currentLang === 'mi' ? "✕ Hē te ōwehenga raupapa!" : "✕ Ratios or Volume Incorrect!";
+                preview.style.backgroundColor = "#991b1b"; // Dark red alert
+                preview.style.color = "#ffffff";
+            }
+        }
+
+        function nextL4Question() {
+            l4CurrentIndex++;
+            if (l4CurrentIndex < l4Questions.length) {
+                loadL4RecipeChallenge();
+            } else {
+                playSynthesizedSound('win');
+                awardBadge('l4');
+
+                const alertBox = document.getElementById("l4-feedback-alert");
+                alertBox.className = "p-8 rounded-xl font-semibold flex flex-col items-center justify-center bg-slate-900 border-2 border-emerald-500 text-white gap-3 text-center";
+                alertBox.innerHTML = `
+                    <div class="text-5xl">🏆🎨🔥</div>
+                    <h4 class="font-extrabold text-2xl">${currentLang === 'mi' ? 'Tihei Pāngarau! Kei whea mai!' : 'Math Champion! Outstanding!'}</h4>
+                    <p class="text-sm text-slate-300">
+                        ${currentLang === 'mi' ? 'Kua eke koe ki te tihi o te Pāngarau Ōwehenga. Rangatira!' : 'You have reached the summit of Ratio Mathematics! Superb job!'}
+                    </p>
+                    <button onclick="switchTab('home')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-6 py-3 rounded-xl font-black mt-2 shadow-lg">
+                        ${currentLang === 'mi' ? 'Hoki ki te Kāinga' : 'Back to Home'}
+                    </button>
+                `;
+                alertBox.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Initialize App on load
+        window.onload = function() {
+            triggerBilingualLabels();
+            renderBadges();
+        };
+    </script>
+</body>
+</html>
